@@ -230,4 +230,15 @@ mod tests {
         assert!(result.summary.next_cursor.is_some());
         Ok(())
     }
+
+    #[test]
+    fn test_evaluator_with_simple_closure() -> Result<(), Box<dyn std::error::Error>> {
+        let engine_state = create_default_context();
+        let evaluator = Evaluator::new(Arc::new(engine_state));
+        
+        let result = evaluator.eval("{|| echo 'hello'}", None)?;
+        
+        assert!(result.summary.total > 0);
+        Ok(())
+    }
 }
